@@ -1,85 +1,160 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#170E13">
-<title>Melodia Ardente</title>
-<link rel="icon" href="assets/icons/coruja.svg" type="image/svg+xml">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=La+Belle+Aurore&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#170E13">
+  <meta name="description" content="Melodia Ardente — uma composição de palavras, sentimentos e notas feita para Laura.">
+  <title>Melodia Ardente — para Laura</title>
+  <link rel="icon" href="assets/icons/coruja.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=La+Belle+Aurore&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<div id="estrelas" aria-hidden="true"></div>
-<main>
-<section class="etapa ativa" id="capa">
-  <svg class="coruja" viewBox="0 0 400 400" role="img" aria-label="Coruja dourada de asas abertas sob a lua"></svg>
-  <h1>Melodia Ardente</h1>
-  <p>Uma composição feita de palavras, sentimentos e notas... para Laura.</p>
-  <button data-ir="intro">Iniciar nossa melodia</button>
-  <div class="teclas-fundo" aria-hidden="true"></div>
-</section>
+  <div id="estrelas" aria-hidden="true"></div>
 
-<section class="etapa" id="intro">
-  <p class="grande surge">Há sentimentos que não encontram explicação nas palavras. Outros encontram na música, na poesia e nos pequenos detalhes que tornam alguém único.</p>
-  <button data-ir="poema">Descobrir a melodia</button>
-</section>
+  <main>
+    <section class="etapa capa ativa" id="capa" aria-labelledby="titulo-capa">
+      <span class="selo">UMA CARTA EM FORMA DE MÚSICA</span>
+      <svg class="coruja capa-coruja" viewBox="0 0 400 400" role="img" aria-label="Coruja dourada de asas abertas sob a lua"></svg>
+      <h1 id="titulo-capa">Melodia Ardente</h1>
+      <p class="subtitulo-capa">Uma composição feita de palavras, sentimentos e notas... para Laura.</p>
 
-<section class="etapa" id="poema">
-  <article class="carta">
-    <svg class="ramo e" viewBox="0 0 60 400" aria-hidden="true"></svg>
-    <svg class="ramo d" viewBox="0 0 60 400" aria-hidden="true"></svg>
-    <h2>Melodia ardente</h2>
-    <p>Há melodias,<br>Há histórias,<br>Há a vida e os laços<br>Que só a sintonia do amor<br>É capaz de explicar.</p>
-    <p>Vinho inebriante de notas:<br>Caramelo-café,<br>São teus fios sedosos que enlaçam<br>O âmago de meu ser.</p>
-    <p>Só a sintonia de teu sorriso é capaz de criar<br>Um portal jocoso e prazeroso de escutar.<br>Ouço teu sorriso e me divirto<br>Em cada nota emitida por tua singular aura.</p>
-    <p>Deparo-me com a perfeição matemática:<br>A projeção áurea, diante da qual até o martelo se curva.<br>Não há nada que se compare à tua própria matemática.<br>A projeção tonal de teus olhos<br>Supera a própria realidade.</p>
-    <p>De teu rosto, escuto a única sinfonia que agrada aos meus ouvidos;<br>De tua amorosidade, extraio partituras de felicidade;<br>De teu colo, encontro o alento para minha alma.</p>
-    <p>Logo eu,<br>Amo e amarei cada nota tua;<br>Unicamente por ti, apaixono-me pela primeira vez todos os dias;<br>Realmente, um fenômeno inatural envolve esta sinfonia de<br>Amar você.</p>
-  </article>
-  <button class="leve abrir-musica">♪ Ler ouvindo "Once Upon a Time"</button>
-  <button data-ir="salao">Entrar no salão de música</button>
-</section>
+      <figure class="piano-hero" aria-label="Ilustração dourada de um piano de cauda com suas teclas">
+        <svg viewBox="0 0 360 190" role="img" aria-hidden="true">
+          <defs>
+            <linearGradient id="piano-metal" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#F0D6A0"/>
+              <stop offset=".48" stop-color="#C9A66B"/>
+              <stop offset="1" stop-color="#76502E"/>
+            </linearGradient>
+            <linearGradient id="piano-laca" x1="0" y1="0" x2=".8" y2="1">
+              <stop offset="0" stop-color="#4B2730"/>
+              <stop offset=".55" stop-color="#1C1016"/>
+              <stop offset="1" stop-color="#090709"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="181" cy="166" rx="139" ry="9" fill="#000" opacity=".42"/>
+          <!-- tampa aberta e caixa do piano -->
+          <path d="M43 104 C85 56 189 25 310 49 L285 68 C202 58 113 79 59 124Z" fill="url(#piano-laca)" stroke="url(#piano-metal)" stroke-width="1.5"/>
+          <path d="M65 112 C124 82 213 66 294 77 L283 119 C214 111 127 124 71 145Z" fill="#211019" stroke="url(#piano-metal)" stroke-width="1.4"/>
+          <path d="M80 116 C140 92 221 82 280 91" fill="none" stroke="#C9A66B" stroke-opacity=".48" stroke-width="1"/>
+          <path d="M294 79 L315 59 L306 111 L285 122Z" fill="#100A0E" stroke="url(#piano-metal)" stroke-width="1.2"/>
+          <!-- pé e suporte da tampa -->
+          <path d="M91 139 L83 170 Q88 176 96 170 L108 137 M258 128 L266 168 Q273 173 278 165 L271 125" fill="#140C11" stroke="url(#piano-metal)" stroke-width="1.5"/>
+          <path d="M197 72 L205 111" stroke="url(#piano-metal)" stroke-width="2"/>
+          <!-- frente do piano e teclado -->
+          <path d="M61 126 C127 107 222 101 286 116 L282 145 C210 132 128 143 65 160Z" fill="url(#piano-laca)" stroke="url(#piano-metal)" stroke-width="1.5"/>
+          <path d="M83 132 C145 119 224 116 267 125 L264 151 C204 141 139 149 85 161Z" fill="#0A0809" stroke="#C9A66B" stroke-opacity=".8" stroke-width="1"/>
+          <g fill="#E8DCC7" stroke="#8D6B48" stroke-width=".65">
+            <path d="M88 133 L101 130 L101 157 L88 160Z"/><path d="M101 130 L114 128 L114 155 L101 157Z"/>
+            <path d="M114 128 L127 126 L127 153 L114 155Z"/><path d="M127 126 L140 125 L140 151 L127 153Z"/>
+            <path d="M140 125 L153 124 L153 149 L140 151Z"/><path d="M153 124 L166 123 L166 147 L153 149Z"/>
+            <path d="M166 123 L179 122 L179 145 L166 147Z"/><path d="M179 122 L192 122 L192 143 L179 145Z"/>
+            <path d="M192 122 L205 122 L205 142 L192 143Z"/><path d="M205 122 L218 123 L218 140 L205 142Z"/>
+            <path d="M218 123 L231 124 L231 138 L218 140Z"/><path d="M231 124 L244 125 L244 136 L231 138Z"/>
+            <path d="M244 125 L257 127 L257 134 L244 136Z"/>
+          </g>
+          <g fill="#100B0E" stroke="#76502E" stroke-width=".5">
+            <path d="M98 131 L106 130 L106 144 L98 145Z"/><path d="M111 128 L119 127 L119 142 L111 143Z"/>
+            <path d="M137 125 L145 124 L145 139 L137 140Z"/><path d="M150 124 L158 123 L158 138 L150 139Z"/>
+            <path d="M176 122 L184 122 L184 136 L176 136Z"/><path d="M189 122 L197 122 L197 135 L189 136Z"/>
+            <path d="M215 123 L223 124 L223 134 L215 134Z"/><path d="M228 124 L236 125 L236 133 L228 134Z"/>
+          </g>
+          <path d="M54 119 Q173 78 299 91" fill="none" stroke="#F0D6A0" stroke-opacity=".65" stroke-width="1"/>
+          <path d="M142 175 Q180 168 217 172" fill="none" stroke="#C9A66B" stroke-opacity=".5"/>
+        </svg>
+        <span class="piano-nota nota-um" aria-hidden="true">♪</span>
+        <span class="piano-nota nota-dois" aria-hidden="true">♫</span>
+        <figcaption>Uma pequena composição para você</figcaption>
+      </figure>
 
-<section class="etapa" id="salao">
-  <div class="vela" aria-hidden="true"><i></i></div>
-  <h2>Once Upon a Time</h2>
-  <p>Há melodias que conseguem expressar aquilo que as palavras não alcançam. Esta é uma delas.</p>
-  <button class="abrir-musica">♪ Abrir o piano de Undertale</button>
-  <p class="nota">O vídeo reúne músicas de Undertale ao piano. Toque em play para começar.</p>
-  <p>Cada nota carrega uma sensação. Algumas delas me fazem lembrar você.</p>
-  <div id="piano" role="group" aria-label="Teclado de piano"></div>
-  <button data-ir="acrostico">Há um segredo no poema</button>
-</section>
+      <button class="botao-principal" data-ir="intro" type="button">Iniciar nossa melodia <span aria-hidden="true">→</span></button>
+      <span class="convite">Feita especialmente para você</span>
+    </section>
 
-<section class="etapa" id="acrostico">
-  <h2>Os últimos cinco versos</h2>
-  <ol>
-    <li><b>L</b><span>Logo eu,</span></li>
-    <li><b>A</b><span>Amo e amarei cada nota tua;</span></li>
-    <li><b>U</b><span>Unicamente por ti, apaixono-me pela primeira vez todos os dias;</span></li>
-    <li><b>R</b><span>Realmente, um fenômeno inatural envolve esta sinfonia de</span></li>
-    <li><b>A</b><span>Amar você.</span></li>
-  </ol>
-  <p class="nome" aria-label="Laura">LAURA</p>
-  <button data-ir="fim">Ouvir o último acorde</button>
-</section>
+    <section class="etapa" id="intro" aria-label="Introdução">
+      <p class="grande surge">Há sentimentos que não encontram explicação nas palavras. Outros encontram na música, na poesia e nos pequenos detalhes que tornam alguém único.</p>
+      <span class="ornamento" aria-hidden="true">✧　 ♡　 ✧</span>
+      <button data-ir="poema" type="button">Descobrir a melodia <span aria-hidden="true">→</span></button>
+    </section>
 
-<section class="etapa" id="fim">
-  <svg class="coruja menor" viewBox="0 0 400 400" aria-hidden="true"></svg>
-  <p class="grande">Se existe uma melodia que eu jamais me cansaria de ouvir, seria aquela que nasce de você.</p>
-  <p class="assinatura">Com amor, para Laura.</p>
-  <button data-ir="capa">Reler nossa melodia</button>
-</section>
-</main>
+    <section class="etapa etapa-poema" id="poema" aria-labelledby="titulo-poema">
+      <article class="carta">
+        <svg class="ramo e" viewBox="0 0 60 400" aria-hidden="true"></svg>
+        <svg class="ramo d" viewBox="0 0 60 400" aria-hidden="true"></svg>
+        <span class="rotulo-carta">UMA COMPOSIÇÃO ORIGINAL</span>
+        <h2 id="titulo-poema">Melodia ardente</h2>
+        <p>Há melodias,<br>Há histórias,<br>Há a vida e os laços<br>Que só a sintonia do amor<br>É capaz de explicar.</p>
+        <p>Vinho inebriante de notas:<br>Caramelo-café,<br>São teus fios sedosos que enlaçam<br>O âmago de meu ser.</p>
+        <p>Só a sintonia de teu sorriso é capaz de criar<br>Um portal jocoso e prazeroso de escutar.<br>Ouço teu sorriso e me divirto<br>Em cada nota emitida por tua singular aura.</p>
+        <p>Deparo-me com a perfeição matemática:<br>A projeção áurea, diante da qual até o martelo se curva.<br>Não há nada que se compare à tua própria matemática.<br>A projeção tonal de teus olhos<br>Supera a própria realidade.</p>
+        <p>De teu rosto, escuto a única sinfonia que agrada aos meus ouvidos;<br>De tua amorosidade, extraio partituras de felicidade;<br>De teu colo, encontro o alento para minha alma.</p>
+        <p>Logo eu,<br>Amo e amarei cada nota tua;<br>Unicamente por ti, apaixono-me pela primeira vez todos os dias;<br>Realmente, um fenômeno inatural envolve esta sinfonia de<br>Amar você.</p>
+      </article>
+      <button class="leve abrir-musica" type="button">♪ Ler ouvindo "Once Upon a Time"</button>
+      <button data-ir="salao" type="button">Entrar no salão de música <span aria-hidden="true">→</span></button>
+    </section>
 
-<aside id="player" hidden aria-label="Player de música">
-  <div><span>♪ Once Upon a Time</span><button id="fechar">Fechar</button></div>
-  <div id="video"></div>
-  <a href="https://youtu.be/mHHopUKCkAg" target="_blank" rel="noopener">Se o vídeo não carregar, abra no YouTube</a>
-</aside>
-<script src="js/animations.js"></script>
-<script src="js/piano.js"></script>
-<script src="js/main.js"></script>
+    <section class="etapa salao" id="salao" aria-labelledby="titulo-salao">
+      <div class="vela" aria-hidden="true"><i></i></div>
+      <span class="selo">UMA PAUSA ENTRE AS NOTAS</span>
+      <h2 id="titulo-salao">Once Upon a Time</h2>
+      <p class="grande">Há melodias que conseguem expressar aquilo que as palavras não alcançam. Esta é uma delas.</p>
+      <button class="abrir-musica" type="button">♪ Ouvir a versão piano de Undertale</button>
+      <p class="nota">O trecho escolhido começa em 0:03 e termina em 1:28 no vídeo original. A reprodução é iniciada por você.</p>
+      <div class="divisor-musical" aria-hidden="true">────── ♫ ──────</div>
+      <p>Cada nota carrega uma sensação. Algumas delas me fazem lembrar você.</p>
+      <div class="piano-bloco">
+        <span class="rotulo-carta">TOQUE UMA NOTA</span>
+        <div id="piano" role="group" aria-label="Teclado de piano interativo"></div>
+        <p class="nota">Experimente tocar nas teclas.</p>
+      </div>
+      <button data-ir="acrostico" type="button">Há um segredo no poema <span aria-hidden="true">→</span></button>
+    </section>
+
+    <section class="etapa" id="acrostico" aria-labelledby="titulo-acrostico">
+      <span class="selo">UM SEGREDO ESCONDIDO EM VERSOS</span>
+      <h2 id="titulo-acrostico">Os últimos cinco versos</h2>
+      <ol>
+        <li><b>L</b><span>Logo eu,</span></li>
+        <li><b>A</b><span>Amo e amarei cada nota tua;</span></li>
+        <li><b>U</b><span>Unicamente por ti, apaixono-me pela primeira vez todos os dias;</span></li>
+        <li><b>R</b><span>Realmente, um fenômeno inatural envolve esta sinfonia de</span></li>
+        <li><b>A</b><span>Amar você.</span></li>
+      </ol>
+      <p class="nome" aria-label="Laura">LAURA</p>
+      <button data-ir="fim" type="button">Ouvir o último acorde <span aria-hidden="true">→</span></button>
+    </section>
+
+    <section class="etapa encerramento" id="fim" aria-labelledby="titulo-fim">
+      <svg class="coruja menor" viewBox="0 0 400 400" aria-hidden="true"></svg>
+      <p class="grande" id="titulo-fim">Se existe uma melodia que eu jamais me cansaria de ouvir, seria aquela que nasce de você.</p>
+      <span class="ornamento" aria-hidden="true">✧　 ♡　 ✧</span>
+      <p class="assinatura">Com amor, para Laura.</p>
+      <button data-ir="capa" type="button">Reler nossa melodia</button>
+    </section>
+  </main>
+
+  <dialog id="player" aria-labelledby="player-titulo">
+    <div class="player-conteudo">
+      <div class="player-cabecalho">
+        <div>
+          <span class="rotulo-carta">UNDERTALE • VERSÃO PIANO</span>
+          <h2 id="player-titulo">Once Upon a Time</h2>
+        </div>
+        <button id="fechar" class="fechar" type="button" aria-label="Fechar player">×</button>
+      </div>
+      <p class="nota">Trecho de 0:03 a 1:28 do vídeo Pianotale, de Sheet Music Boss.</p>
+      <div id="video" class="video-frame"></div>
+      <a href="https://www.youtube.com/watch?v=mHHopUKCkAg&t=3s" target="_blank" rel="noopener noreferrer">Abrir o vídeo no YouTube</a>
+    </div>
+  </dialog>
+
+  <script src="js/animations.js" defer></script>
+  <script src="js/piano.js" defer></script>
+  <script src="js/main.js" defer></script>
 </body>
 </html>

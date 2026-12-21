@@ -1,22 +1,44 @@
 # Melodia Ardente
 
-Site estático (HTML, CSS e JavaScript puro). Não precisa de instalação nem servidor.
+Experiência romântica e interativa feita para Laura. Site estático, desenvolvido com HTML, CSS e JavaScript puro, preparado para GitHub Pages.
 
-## Testar no computador
-Na pasta do projeto: `python -m http.server 8000` e abra http://localhost:8000.
-(Abrindo o `index.html` com dois cliques, o YouTube costuma recusar o vídeo.)
+## Testar localmente
+
+Na pasta `melodia-ardente`, execute:
+
+```bash
+python -m http.server 8000
+```
+
+Abra `http://localhost:8000` no navegador. É preferível usar um servidor local em vez de abrir o `index.html` diretamente, especialmente para testar o player incorporado do YouTube.
 
 ## Publicar no GitHub Pages
-1. **Criar o repositório:** em github.com, `+` > New repository, nome `melodia-ardente`, **Public**.
-2. **Enviar os arquivos:** "uploading an existing file", arraste o **conteúdo** da pasta (o `index.html` deve ficar na raiz) e confirme em Commit changes.
-3. **Ativar o Pages:** Settings > Pages > Source: Deploy from a branch > `main` / `(root)` > Save.
-4. **Acessar:** após alguns minutos, `https://SEU-USUARIO.github.io/melodia-ardente/`.
-5. **Atualizar:** Add file > Upload files (ou edite pelo lápis) e faça o commit. Ou, com Git: `git add .`, `git commit -m "ajuste"`, `git push`.
 
-O repositório e o site são públicos: qualquer pessoa com o link pode ler o poema.
+1. Crie um repositório no GitHub (por exemplo, `melodia-ardente`).
+2. Envie o conteúdo desta pasta para a raiz do repositório; `index.html` deve ficar na raiz.
+3. Acesse **Settings > Pages**.
+4. Em **Build and deployment**, escolha **Deploy from a branch**, selecione `main` e `/ (root)`, e salve.
+5. Após a publicação, acesse `https://SEU-USUARIO.github.io/melodia-ardente/`.
+6. Para atualizar o site, envie os arquivos alterados e faça um novo commit.
 
-## Onde mexer
-- Textos e poema: `index.html`
-- Cores e fontes: `css/style.css`
-- Coruja e ramos: `js/animations.js`
-- Música: ID do vídeo em `js/main.js`. Para começar num ponto exato, confira o tempo no vídeo e acrescente `&start=SEGUNDOS`.
+## Música de Undertale
+
+O player utiliza o vídeo oficial incorporado do YouTube, sem baixar ou hospedar o áudio. O vídeo Pianotale, do Sheet Music Boss, traz a faixa **Once Upon a Time** a partir de `0:03`; a faixa seguinte começa em `1:28`. Por isso, o player usa os parâmetros `start=3` e `end=88` para enquadrar o trecho escolhido.
+
+A reprodução depende de conexão com a internet e da disponibilidade do vídeo e do player do YouTube no navegador. Se a incorporação não carregar, use o link **Abrir o vídeo no YouTube** exibido na janela do player.
+
+## Onde editar
+
+- `index.html`: textos, poema, telas, ilustração principal do piano e estrutura do player.
+- `css/style.css`: paleta, tipografia, layout mobile-first, animações e responsividade.
+- `js/animations.js`: desenho SVG da coruja, ramos e estrelas.
+- `js/piano.js`: teclado interativo e síntese de notas individuais pela Web Audio API.
+- `js/main.js`: navegação, animações de revelação e incorporação do vídeo.
+- `assets/icons/coruja.svg`: favicon.
+
+## Observações
+
+- O site não utiliza backend, banco de dados, chaves secretas ou instalação de dependências.
+- O teclado interativo gera notas individuais; não reproduz a melodia de Undertale.
+- O site e o poema ficarão públicos para qualquer pessoa que acessar o endereço do GitHub Pages.
+- O Google Fonts é uma melhoria visual opcional; fontes de sistema são utilizadas como alternativa caso a conexão externa não esteja disponível.

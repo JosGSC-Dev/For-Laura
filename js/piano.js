@@ -1,35 +1,68 @@
-// Notas sintetizadas com a Web Audio API (uma por toque, sem melodias prontas).
+// Pequeno teclado interativo: sintetiza notas individuais, sem melodias prontas.
 (() => {
   const piano = document.getElementById('piano');
-  let audio;
-  function tocar(freq, tecla) {
-    audio = audio || new (window.AudioContext || window.webkitAudioContext)();
-    audio.resume();
-    const t = audio.currentTime;
-    [[1, .22], [2, .06], [3, .02]].forEach(([h, v]) => {
-      const osc = audio.createOscillator(), ganho = audio.createGain();
-      osc.frequency.value = freq * h;
-      ganho.gain.setValueAtTime(.0001, t);
-      ganho.gain.exponentialRampToValueAtTime(v, t + .01);
-      ganho.gain.exponentialRampToValueAtTime(.0001, t + 1.4);
-      osc.connect(ganho).connect(audio.destination);
-      osc.start(t);
-      osc.stop(t + 1.5);
-    });
+  if (!piano) return;
+
+  let audio = null;
+  const nomes = ['Dó', 'Dó sustenido', 'Ré', 'Ré sustenido', 'Mi', 'Fá', 'Fá sustenido', 'Sol', 'Sol sustenido', 'Lá', 'Lá sustenido', 'Si', 'Dó agudo'];
+  let quantidadeBrancas = 0;
+
+  function tocar(frequencia, tecla) {
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContext) {
+      tecla.classList.add('soando');
+      window.setTimeout(() => tecla.classList.remove('soando'), 180);
+      return;
+    }
+
+    try {
+      audio = audio || new AudioContext();
+      if (audio.state === 'suspended') audio.resume();
+      const instante = audio.currentTime;
+
+      [[1, .19], [2, .055], [3, .018]].forEach(([harmonico, volume]) => {
+        const oscilador = audio.createOscillator();
+        const ganho = audio.createGain();
+        oscilador.type = 'sine';
+        oscilador.frequency.value = frequencia * harmonico;
+        ganho.gain.setValueAtTime(.0001, instante);
+        ganho.gain.exponentialRampToValueAtTime(volume, instante + .012);
+        ganho.gain.exponentialRampToValueAtTime(.0001, instante + 1.25);
+        oscilador.connect(ganho).connect(audio.destination);
+        oscilador.start(instante);
+        oscilador.stop(instante + 1.3);
+      });
+    } catch (erro) {
+      console.warn('Não foi possível iniciar o áudio neste navegador.', erro);
+    }
+
     tecla.classList.add('soando');
-    setTimeout(() => tecla.classList.remove('soando'), 180);
+    window.setTimeout(() => tecla.classList.remove('soando'), 180);
   }
-  const nomes = ['Dó','Dó sustenido','Ré','Ré sustenido','Mi','Fá','Fá sustenido','Sol','Sol sustenido','Lá','Lá sustenido','Si','Dó agudo'];
-  let brancas = 0;
-  nomes.forEach((nome, i) => {
-    const preta = nome.includes('sustenido');
+
+  nomes.forEach((nome, indice) => {
+    const sustenido = nome.includes('sustenido');
     const tecla = document.createElement('button');
-    const freq = 261.63 * 2 ** (i / 12);
-    tecla.className = preta ? 'preta' : 'branca';
-    tecla.setAttribute('aria-label', nome);
-    if (preta) tecla.style.left = `calc(${brancas * 12.5}% - 4%)`; else brancas++;
-    tecla.addEventListener('pointerdown', () => tocar(freq, tecla));
-    tecla.addEventListener('click', e => { if (e.detail === 0) tocar(freq, tecla); }); // teclado físico
+    const frequencia = 261.63 * (2 ** (indice / 12));
+    tecla.type = 'button';
+    tecla.className = sustenido ? 'preta' : 'branca';
+    tecla.setAttribute('aria-label', `Tocar ${nome}`);
+    tecla.setAttribute('title', nome);
+
+    if (sustenido) {
+      tecla.style.left = `calc(${quantidadeBrancas * 12.5}% - 3.75%)`;
+    } else {
+      quantidadeBrancas += 1;
+    }
+
+    tecla.addEventListener('pointerdown', evento => {
+      evento.preventDefault();
+      tocar(frequencia, tecla);
+    });
+    tecla.addEventListener('click', evento => {
+      // Mantém suporte a teclas Enter/Espaço em navegação por teclado.
+      if (evento.detail === 0) tocar(frequencia, tecla);
+    });
     piano.append(tecla);
   });
 })();

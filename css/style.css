@@ -115,7 +115,7 @@ button:focus-visible { outline: 2px solid var(--branco); outline-offset: 5px; }
 #piano { position: relative; display: flex; width: 100%; height: clamp(130px, 35vw, 165px); padding: 7px 4px 4px; background: #080607; border: 1px solid var(--ouro); touch-action: none; user-select: none; -webkit-user-select: none; }
 #piano button { min-height: 0; padding: 0; border: 0; border-radius: 0 0 4px 4px; outline: 0; box-shadow: none; transform: none; }
 #piano .branca { flex: 1; margin: 0 1px; background: linear-gradient(90deg, #bdb09c, #fff7e9 48%, #d9cbb4); border: 1px solid #8c7860; }
-#piano .preta { position: absolute; z-index: 2; top: 7px; width: 7.5%; height: 59%; background: linear-gradient(90deg, #050405, #33232a 48%, #0b080a); border: 1px solid #70502e; border-top: 0; border-bottom: 3px solid var(--ouro); box-shadow: 0 4px 5px #0008; }
+#piano .preta { position: absolute; z-index: 2; top: 7px; height: 59%; background: linear-gradient(90deg, #050405, #33232a 48%, #0b080a); border: 1px solid #70502e; border-top: 0; border-bottom: 3px solid var(--ouro); border-radius: 0 0 3px 3px; box-shadow: 0 4px 5px #0008; }
 #piano button.soando { background: var(--ouro-claro); box-shadow: 0 0 13px #c9a66b99; }
 #piano button:focus-visible { outline: 3px solid var(--ouro); outline-offset: -4px; }
 .nota { color: var(--perg); opacity: .72; font-size: .92rem; line-height: 1.4; }
@@ -130,30 +130,73 @@ button:focus-visible { outline: 2px solid var(--branco); outline-offset: 5px; }
 .encerramento .grande { max-width: 31rem; }
 .assinatura { font-size: 1.8rem; }
 
-/* Player em janela modal, sem cobrir os controles da página no celular. */
-#player {
-  width: min(92vw, 42rem); max-width: calc(100vw - 24px); max-height: min(88svh, 48rem);
-  margin: auto; padding: 0; overflow: auto;
-  color: var(--branco); background: #1b1016;
-  border: 1px solid var(--ouro); border-radius: 8px;
-  box-shadow: 0 25px 80px #000b;
+/* Corujas discretas cruzam a tela por trás da carta, sem capturar interações. */
+.etapa-poema { isolation: isolate; }
+.corujas-voando {
+  position: fixed; inset: 0; z-index: 0;
+  overflow: hidden; pointer-events: none;
 }
-#player::backdrop { background: #080508d9; backdrop-filter: blur(5px); }
-.player-conteudo { padding: clamp(1rem, 4vw, 1.5rem); }
-.player-cabecalho { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: .6rem; }
-.player-cabecalho h2 { font-size: 1.8rem; text-align: left; }
-.player-cabecalho .rotulo-carta { display: block; text-align: left; font-size: .58rem; }
-#player .fechar { flex: 0 0 42px; width: 42px; min-height: 42px; padding: 0; border-radius: 50%; font: 400 1.8rem/1 "Cormorant Garamond", Georgia, serif; }
-#player .nota { margin: .5rem 0 .85rem; text-align: left; }
-.video-frame { width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: #080607; border: 1px solid #c9a66b66; }
-.video-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
-#player a { display: inline-block; margin-top: .8rem; color: var(--ouro-claro); font-size: .95rem; text-underline-offset: 3px; }
+.coruja-voadora {
+  position: absolute; left: 0; width: clamp(25px, 7vw, 39px); height: auto;
+  fill: none; stroke: var(--ouro-claro); stroke-width: 1.45;
+  stroke-linecap: round; stroke-linejoin: round;
+  opacity: .19; filter: drop-shadow(0 0 5px #c9a66b55);
+}
+.coruja-voadora.voo-direita {
+  top: 13vh;
+  animation: coruja-vai 34s linear infinite;
+}
+.coruja-voadora.voo-esquerda {
+  bottom: 12vh;
+  animation: coruja-volta 41s linear -17s infinite;
+}
+.carta { z-index: 1; }
+.etapa-poema > button { position: relative; z-index: 1; }
+
+/* Mini player fixo: a música continua enquanto a carta é rolada. */
+[hidden] { display: none !important; }
+.mini-player {
+  position: fixed; z-index: 30;
+  right: max(12px, env(safe-area-inset-right));
+  bottom: max(12px, env(safe-area-inset-bottom));
+  width: clamp(158px, 46vw, 205px);
+  padding: 7px;
+  color: var(--branco);
+  background: linear-gradient(145deg, #25131bF2, #120b10F4);
+  border: 1px solid #c9a66bba; border-radius: 7px;
+  box-shadow: 0 8px 28px #000b, inset 0 0 18px #c9a66b0d;
+  backdrop-filter: blur(8px);
+  animation: mini-player-aparece .28s ease both;
+}
+.mini-player-cabecalho {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 5px; min-height: 30px; padding: 0 1px 6px 3px;
+}
+.mini-player-titulos { display: flex; min-width: 0; flex-direction: column; align-items: flex-start; line-height: 1.12; }
+.mini-player-selo { color: var(--ouro); font-size: .48rem; letter-spacing: .13em; }
+.mini-player-titulos strong { max-width: 100%; overflow: hidden; color: var(--ouro-claro); font-size: .79rem; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.mini-player-parar {
+  display: grid; flex: 0 0 25px; place-items: center;
+  width: 25px; min-height: 25px; height: 25px; padding: 0;
+  border: 1px solid #c9a66b66; border-radius: 50%; outline: 0;
+  color: #e8dcc7c9; background: #170e13aa;
+  font: 400 1.12rem/1 Georgia, serif;
+  box-shadow: none; opacity: .82;
+}
+.mini-player-parar:hover { opacity: 1; color: var(--ouro-claro); box-shadow: 0 0 10px #c9a66b44; }
+.mini-player .video-frame { width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: #080607; border: 1px solid #c9a66b55; border-radius: 3px; }
+.mini-player .video-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+.mini-player-rodape { margin: 5px 2px 0; color: #e8dcc7a8; font-size: .62rem; line-height: 1.25; text-align: left; }
+.mini-player-rodape a { display: inline; color: var(--ouro-claro); text-underline-offset: 2px; }
 
 @keyframes aparece { from { opacity: 0; } to { opacity: 1; } }
 @keyframes pisca { 50% { opacity: .18; transform: scale(.8); } }
 @keyframes chama { 50% { transform: scale(.92, 1.08) rotate(2deg); } }
 @keyframes flutua { 50% { transform: translateY(-4px); } }
 @keyframes nota-flutua { 50% { transform: translateY(-9px) rotate(8deg); opacity: .55; } }
+@keyframes coruja-vai { from { transform: translateX(-55px); } to { transform: translateX(calc(100vw + 55px)); } }
+@keyframes coruja-volta { from { transform: translateX(calc(100vw + 55px)) scaleX(-1); } to { transform: translateX(-55px) scaleX(-1); } }
+@keyframes mini-player-aparece { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
 @media (min-width: 700px) {
   .capa { gap: .85rem; }
@@ -173,6 +216,11 @@ button:focus-visible { outline: 2px solid var(--branco); outline-offset: 5px; }
   .carta { padding-left: 1rem; padding-right: 1rem; }
   .carta p { font-size: 1.03rem; }
   .ramo { width: 17px; opacity: .35; }
+  .mini-player { width: clamp(150px, 48vw, 176px); right: 8px; bottom: max(8px, env(safe-area-inset-bottom)); }
+  .mini-player-selo { font-size: .44rem; }
+  .mini-player-titulos strong { font-size: .72rem; }
+  .mini-player-rodape { font-size: .57rem; }
+  .coruja-voadora { width: 25px; opacity: .15; }
 }
 @media (orientation: landscape) and (max-height: 500px) {
   .capa { min-height: 600px; }
@@ -181,4 +229,5 @@ button:focus-visible { outline: 2px solid var(--branco); outline-offset: 5px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .corujas-voando { display: none; }
 }

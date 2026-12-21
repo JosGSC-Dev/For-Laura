@@ -25,14 +25,14 @@ Abra `http://localhost:8000` no navegador. É preferível usar um servidor local
 
 O player utiliza o vídeo oficial incorporado do YouTube, sem baixar ou hospedar o áudio. O vídeo Pianotale, do Sheet Music Boss, traz a faixa **Once Upon a Time** a partir de `0:03`; a faixa seguinte começa em `1:28`. Por isso, o player usa os parâmetros `start=3` e `end=88` para enquadrar o trecho escolhido.
 
-A reprodução depende de conexão com a internet e da disponibilidade do vídeo e do player do YouTube no navegador. Se a incorporação não carregar, use o link **Abrir o vídeo no YouTube** exibido na janela do player.
+O player aparece como um mini player fixo no canto inferior da tela, permanecendo visível enquanto a carta é rolada. O botão **×** interrompe a música imediatamente e fecha o mini player. O parâmetro `end=88` encerra a reprodução em 1:28, antes do início da faixa seguinte. A reprodução depende de conexão com a internet e da disponibilidade do vídeo e do player do YouTube no navegador. Se a incorporação não carregar, use o link **Abrir no YouTube** exibido abaixo do vídeo.
 
 ## Onde editar
 
 - `index.html`: textos, poema, telas, ilustração principal do piano e estrutura do player.
 - `css/style.css`: paleta, tipografia, layout mobile-first, animações e responsividade.
-- `js/animations.js`: desenho SVG da coruja, ramos e estrelas.
-- `js/piano.js`: teclado interativo e síntese de notas individuais pela Web Audio API.
+- `js/animations.js`: desenho SVG da coruja principal, ramos e estrelas. Duas pequenas corujas decorativas cruzam a tela por trás da carta, em movimento lento e discreto, sem interceptar toques.
+- `js/piano.js`: teclado interativo de duas oitavas (Dó 4 a Dó 6) e síntese de notas individuais com timbre suave inspirado em piano pela Web Audio API.
 - `js/main.js`: navegação, animações de revelação e incorporação do vídeo.
 - `assets/icons/coruja.svg`: favicon.
 

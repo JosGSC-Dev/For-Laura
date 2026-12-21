@@ -1,4 +1,4 @@
-// Navegação entre etapas, revelações e player oficial do YouTube.
+// Navegação entre etapas, revelações, mini player e incorporação oficial do YouTube.
 const menosMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 let timers = [];
 
@@ -48,46 +48,50 @@ document.querySelectorAll('[data-ir]').forEach(botao => {
   botao.addEventListener('click', () => irPara(botao.dataset.ir));
 });
 
-// O vídeo só é incorporado após um gesto explícito. O trecho começa aos 3 s
-// e termina aos 88 s, antes da faixa seguinte no vídeo original.
-const player = document.getElementById('player');
+// Mini player flutuante: permanece visível enquanto Laura lê e navega.
+// O parâmetro end=88 encerra o trecho antes da faixa seguinte do vídeo original.
+const miniPlayer = document.getElementById('mini-player');
 const video = document.getElementById('video');
-const botaoFechar = document.getElementById('fechar');
+const botaoPararMusica = document.getElementById('parar-musica');
 let ultimoAcionador = null;
 
-function mostrarPlayer() {
+function mostrarMiniPlayer() {
   ultimoAcionador = document.activeElement;
-  if (!video.firstElementChild) {
-    const iframe = document.createElement('iframe');
-    iframe.src = 'https://www.youtube-nocookie.com/embed/mHHopUKCkAg?start=3&end=88&playsinline=1&rel=0';
-    iframe.title = 'Once Upon a Time — versão piano de Undertale';
-    iframe.loading = 'lazy';
-    iframe.allow = 'accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-    iframe.referrerPolicy = 'strict-origin-when-cross-origin';
-    iframe.allowFullscreen = true;
-    video.append(iframe);
-  }
-  if (typeof player.showModal === 'function') player.showModal();
-  else player.setAttribute('open', '');
-  botaoFechar.focus();
+  miniPlayer.hidden = false;
+  miniPlayer.setAttribute('aria-hidden', 'false');
+
+  // Se a música já estiver tocando, não reinicia o trecho ao tocar no botão novamente.
+  if (video.firstElementChild) return;
+
+  const iframe = document.createElement('iframe');
+  const parametros = new URLSearchParams({
+    autoplay: '1',
+    start: '3',
+    end: '88',
+    playsinline: '1',
+    rel: '0',
+    controls: '1',
+    modestbranding: '1'
+  });
+  iframe.src = `https://www.youtube-nocookie.com/embed/mHHopUKCkAg?${parametros.toString()}`;
+  iframe.title = 'Once Upon a Time — versão piano de Undertale';
+  iframe.allow = 'autoplay; encrypted-media; picture-in-picture; web-share';
+  iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+  iframe.allowFullscreen = true;
+  iframe.loading = 'eager';
+  video.append(iframe);
 }
 
-function limparPlayer() {
-  video.replaceChildren(); // interrompe o vídeo quando a janela é fechada
-  if (ultimoAcionador && typeof ultimoAcionador.focus === 'function') ultimoAcionador.focus();
+function pararMusica() {
+  video.replaceChildren(); // remover o iframe interrompe imediatamente o áudio.
+  miniPlayer.hidden = true;
+  miniPlayer.setAttribute('aria-hidden', 'true');
+  if (ultimoAcionador && typeof ultimoAcionador.focus === 'function') {
+    ultimoAcionador.focus({ preventScroll: true });
+  }
 }
 
 document.querySelectorAll('.abrir-musica').forEach(botao => {
-  botao.addEventListener('click', mostrarPlayer);
+  botao.addEventListener('click', mostrarMiniPlayer);
 });
-botaoFechar.addEventListener('click', () => {
-  if (typeof player.close === 'function') player.close();
-  else {
-    player.removeAttribute('open');
-    limparPlayer();
-  }
-});
-player.addEventListener('close', limparPlayer);
-player.addEventListener('click', evento => {
-  if (evento.target === player) player.close();
-});
+botaoPararMusica.addEventListener('click', pararMusica);

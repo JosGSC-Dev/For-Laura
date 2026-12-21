@@ -82,6 +82,22 @@
     </section>
 
     <section class="etapa etapa-poema" id="poema" aria-labelledby="titulo-poema">
+      <div class="corujas-voando" aria-hidden="true">
+        <svg class="coruja-voadora voo-direita" viewBox="0 0 72 52">
+          <path d="M8 17 Q13 7 27 16 Q36 8 45 16 Q59 7 64 17 Q61 39 36 45 Q11 39 8 17Z"/>
+          <path d="M8 17 Q19 17 27 25 M64 17 Q53 17 45 25 M27 16 Q29 24 36 27 Q43 24 45 16"/>
+          <circle cx="28" cy="27" r="5"/><circle cx="44" cy="27" r="5"/>
+          <circle cx="28" cy="27" r="1.5"/><circle cx="44" cy="27" r="1.5"/>
+          <path d="M33 34 L36 38 L39 34 M24 42 Q36 48 48 42"/>
+        </svg>
+        <svg class="coruja-voadora voo-esquerda" viewBox="0 0 72 52">
+          <path d="M8 17 Q13 7 27 16 Q36 8 45 16 Q59 7 64 17 Q61 39 36 45 Q11 39 8 17Z"/>
+          <path d="M8 17 Q19 17 27 25 M64 17 Q53 17 45 25 M27 16 Q29 24 36 27 Q43 24 45 16"/>
+          <circle cx="28" cy="27" r="5"/><circle cx="44" cy="27" r="5"/>
+          <circle cx="28" cy="27" r="1.5"/><circle cx="44" cy="27" r="1.5"/>
+          <path d="M33 34 L36 38 L39 34 M24 42 Q36 48 48 42"/>
+        </svg>
+      </div>
       <article class="carta">
         <svg class="ramo e" viewBox="0 0 60 400" aria-hidden="true"></svg>
         <svg class="ramo d" viewBox="0 0 60 400" aria-hidden="true"></svg>
@@ -138,20 +154,17 @@
     </section>
   </main>
 
-  <dialog id="player" aria-labelledby="player-titulo">
-    <div class="player-conteudo">
-      <div class="player-cabecalho">
-        <div>
-          <span class="rotulo-carta">UNDERTALE • VERSÃO PIANO</span>
-          <h2 id="player-titulo">Once Upon a Time</h2>
-        </div>
-        <button id="fechar" class="fechar" type="button" aria-label="Fechar player">×</button>
+  <aside id="mini-player" class="mini-player" aria-label="Mini player de Once Upon a Time" aria-hidden="true" hidden>
+    <div class="mini-player-cabecalho">
+      <div class="mini-player-titulos">
+        <span class="mini-player-selo">UNDERTALE • PIANO</span>
+        <strong>Once Upon a Time</strong>
       </div>
-      <p class="nota">Trecho de 0:03 a 1:28 do vídeo Pianotale, de Sheet Music Boss.</p>
-      <div id="video" class="video-frame"></div>
-      <a href="https://www.youtube.com/watch?v=mHHopUKCkAg&t=3s" target="_blank" rel="noopener noreferrer">Abrir o vídeo no YouTube</a>
+      <button id="parar-musica" class="mini-player-parar" type="button" aria-label="Parar a música e fechar o mini player" title="Parar música">×</button>
     </div>
-  </dialog>
+    <div id="video" class="video-frame"></div>
+    <p class="mini-player-rodape">A música para automaticamente ao fim do trecho. <a href="https://www.youtube.com/watch?v=mHHopUKCkAg&amp;t=3s" target="_blank" rel="noopener noreferrer">Abrir no YouTube</a></p>
+  </aside>
 
   <script src="js/animations.js" defer></script>
   <script src="js/piano.js" defer></script>

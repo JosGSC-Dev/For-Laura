@@ -1,67 +1,98 @@
-// Pequeno teclado interativo: sintetiza notas individuais, sem melodias prontas.
+// Teclado de duas oitavas, com timbre suave inspirado em piano de jogo.
+// As teclas sintetizam notas individuais; nenhuma melodia protegida é reproduzida.
 (() => {
   const piano = document.getElementById('piano');
   if (!piano) return;
 
+  const AudioContextDisponivel = window.AudioContext || window.webkitAudioContext;
   let audio = null;
-  const nomes = ['Dó', 'Dó sustenido', 'Ré', 'Ré sustenido', 'Mi', 'Fá', 'Fá sustenido', 'Sol', 'Sol sustenido', 'Lá', 'Lá sustenido', 'Si', 'Dó agudo'];
-  let quantidadeBrancas = 0;
+  const nomesNotas = [
+    'Dó', 'Dó sustenido', 'Ré', 'Ré sustenido', 'Mi', 'Fá',
+    'Fá sustenido', 'Sol', 'Sol sustenido', 'Lá', 'Lá sustenido', 'Si'
+  ];
+  const teclas = Array.from({ length: 25 }, (_, indice) => {
+    const midi = 60 + indice; // Dó 4 até Dó 6.
+    const nota = midi % 12;
+    const oitava = 4 + Math.floor(indice / 12);
+    return {
+      midi,
+      nome: `${nomesNotas[nota]} ${oitava}`,
+      preta: [1, 3, 6, 8, 10].includes(nota),
+      frequencia: 440 * (2 ** ((midi - 69) / 12))
+    };
+  });
+  const quantidadeBrancas = teclas.filter(tecla => !tecla.preta).length;
+  const larguraBranca = 100 / quantidadeBrancas;
+  const larguraPreta = larguraBranca * 0.62;
+  let brancasAntes = 0;
 
   function tocar(frequencia, tecla) {
-    const AudioContext = window.AudioContext || window.webkitAudioContext;
-    if (!AudioContext) {
+    if (!AudioContextDisponivel) {
       tecla.classList.add('soando');
-      window.setTimeout(() => tecla.classList.remove('soando'), 180);
+      window.setTimeout(() => tecla.classList.remove('soando'), 220);
       return;
     }
 
     try {
-      audio = audio || new AudioContext();
+      audio = audio || new AudioContextDisponivel();
       if (audio.state === 'suspended') audio.resume();
       const instante = audio.currentTime;
 
-      [[1, .19], [2, .055], [3, .018]].forEach(([harmonico, volume]) => {
+      // Fundamental e harmônicos suaves dão à nota um ataque percussivo e cauda curta.
+      const parciais = [
+        { fator: 1, volume: 0.22, tipo: 'triangle', duracao: 1.65 },
+        { fator: 2.01, volume: 0.065, tipo: 'sine', duracao: 1.15 },
+        { fator: 3.02, volume: 0.026, tipo: 'sine', duracao: 0.82 },
+        { fator: 4.04, volume: 0.009, tipo: 'sine', duracao: 0.55 }
+      ];
+
+      parciais.forEach(parcial => {
         const oscilador = audio.createOscillator();
         const ganho = audio.createGain();
-        oscilador.type = 'sine';
-        oscilador.frequency.value = frequencia * harmonico;
-        ganho.gain.setValueAtTime(.0001, instante);
-        ganho.gain.exponentialRampToValueAtTime(volume, instante + .012);
-        ganho.gain.exponentialRampToValueAtTime(.0001, instante + 1.25);
-        oscilador.connect(ganho).connect(audio.destination);
+        const filtro = audio.createBiquadFilter();
+        oscilador.type = parcial.tipo;
+        oscilador.frequency.setValueAtTime(frequencia * parcial.fator, instante);
+        filtro.type = 'lowpass';
+        filtro.frequency.setValueAtTime(Math.min(9000, frequencia * 8), instante);
+        filtro.Q.setValueAtTime(0.55, instante);
+        ganho.gain.setValueAtTime(0.0001, instante);
+        ganho.gain.exponentialRampToValueAtTime(parcial.volume, instante + 0.009);
+        ganho.gain.exponentialRampToValueAtTime(parcial.volume * 0.24, instante + 0.28);
+        ganho.gain.exponentialRampToValueAtTime(0.0001, instante + parcial.duracao);
+        oscilador.connect(filtro).connect(ganho).connect(audio.destination);
         oscilador.start(instante);
-        oscilador.stop(instante + 1.3);
+        oscilador.stop(instante + parcial.duracao + 0.03);
       });
     } catch (erro) {
       console.warn('Não foi possível iniciar o áudio neste navegador.', erro);
     }
 
     tecla.classList.add('soando');
-    window.setTimeout(() => tecla.classList.remove('soando'), 180);
+    window.setTimeout(() => tecla.classList.remove('soando'), 220);
   }
 
-  nomes.forEach((nome, indice) => {
-    const sustenido = nome.includes('sustenido');
+  teclas.forEach(definicao => {
     const tecla = document.createElement('button');
-    const frequencia = 261.63 * (2 ** (indice / 12));
     tecla.type = 'button';
-    tecla.className = sustenido ? 'preta' : 'branca';
-    tecla.setAttribute('aria-label', `Tocar ${nome}`);
-    tecla.setAttribute('title', nome);
+    tecla.className = definicao.preta ? 'preta' : 'branca';
+    tecla.setAttribute('aria-label', `Tocar ${definicao.nome}`);
+    tecla.setAttribute('title', definicao.nome);
 
-    if (sustenido) {
-      tecla.style.left = `calc(${quantidadeBrancas * 12.5}% - 3.75%)`;
+    if (definicao.preta) {
+      const esquerda = brancasAntes * larguraBranca - larguraPreta / 2;
+      tecla.style.left = `${esquerda}%`;
+      tecla.style.width = `${larguraPreta}%`;
     } else {
-      quantidadeBrancas += 1;
+      brancasAntes += 1;
     }
 
     tecla.addEventListener('pointerdown', evento => {
       evento.preventDefault();
-      tocar(frequencia, tecla);
+      tocar(definicao.frequencia, tecla);
     });
     tecla.addEventListener('click', evento => {
-      // Mantém suporte a teclas Enter/Espaço em navegação por teclado.
-      if (evento.detail === 0) tocar(frequencia, tecla);
+      // Mantém suporte às teclas Enter/Espaço em navegação por teclado.
+      if (evento.detail === 0) tocar(definicao.frequencia, tecla);
     });
     piano.append(tecla);
   });
